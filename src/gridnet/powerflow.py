@@ -184,7 +184,7 @@ def newton_raphson(
     buses (type 1), |V| = vset at PV (type 2) and reference (type 3) buses (by default the
     case's setpoints, `setpoints`), angle
     `theta_ref` (radians) at the reference bus. Shunts gs, bs enter through Y_bus. Starts from (vm0, va0), by
-    default the flat start with vset at voltage-controlled buses. Convergence: max
+    default the flat start with vset at voltage-controlled buses, one elsewhere and every angle at `theta_ref`. Convergence: max
     mismatch below `tol` in per unit. `sparse` selects a scipy.sparse Jacobian and a
     sparse LU solve (SuperLU), the same iteration as the dense one; by default it is
     used above 1,000 buses.
@@ -199,7 +199,8 @@ def newton_raphson(
     npv, npq = len(pv), len(pq)
     vset = setpoints(net) if vset is None else np.asarray(vset, dtype=float)
     vm = np.ones(n) if vm0 is None else np.asarray(vm0, dtype=float).copy()
-    va = np.zeros(n) if va0 is None else np.asarray(va0, dtype=float).copy()
+    # flat start: every bus at the angle of the reference, so that no branch starts with a difference
+    va = np.full(n, float(theta_ref)) if va0 is None else np.asarray(va0, dtype=float).copy()
     vm[pv] = vset[pv]
     vm[ref] = vset[ref]
     va[ref] = float(theta_ref)

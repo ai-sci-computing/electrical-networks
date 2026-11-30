@@ -9,7 +9,7 @@ The series is published at <https://coding.wirbellinie.de>. The code is released
 | Release | Posts | Modules of `gridnet` | |
 |---|---|---|---|
 | Aggregation | [Foundations I - Equations of Power Grids](https://coding.wirbellinie.de/foundations-i-equations-of-power-grids/); [Foundations II - Problems of Power Grids](https://coding.wirbellinie.de/foundations-ii-problems-of-power-grids/); [Aggregation I - Clusters as Nodes](https://coding.wirbellinie.de/aggregation-i-clusters-as-nodes/); [Aggregation II - Cuts of the European Grid](https://coding.wirbellinie.de/aggregation-ii-cuts-of-the-european-grid/); [Aggregation III - Sparse Reductions](https://coding.wirbellinie.de/aggregation-iii-sparse-reductions/) | `network`, `admittance`, `examples`, `pypsa_io`, `graph`, `powerflow`, `cycles`, `spectral`, `kron`, `rei`, `sparsify`, `reweight` | in this repository |
-| Statics | Statics I - Power flow and its solutions; Statics II - The loading limit; Statics III - Linear flow and contingencies; Statics IV - Optimal power flow | `continuation`, `limits`, `security`, `opf`, `equilibria` | to come |
+| Statics | [Statics I - Power Flow and Its Solutions](https://coding.wirbellinie.de/statics-i-power-flow-and-its-solutions/); [Statics II - The Loading Limit](https://coding.wirbellinie.de/statics-ii-the-loading-limit/); [Statics III - Linear Flow and Contingencies](https://coding.wirbellinie.de/statics-iii-linear-flow-and-contingencies/); [Statics IV - Optimal Power Flow](https://coding.wirbellinie.de/statics-iv-optimal-power-flow/) | `continuation`, `limits`, `security`, `opf`, `equilibria` | in this repository |
 | Dynamics | Dynamics I - Transient stability; Dynamics II - Coherency; Dynamics III - Frequency and inertia; Dynamics IV - Cascades | `dynamics`, `machines`, `andes_io`, `coherency`, `frequency`, `cascade` | to come |
 
 ## Foundations
@@ -25,6 +25,21 @@ Three posts on replacing a network by a smaller one. The modules cover fundament
 The tests check the Kron reduction against the properties proved by Dörfler and Bullo (2013): the reduced matrix is a Laplacian, elimination in steps equals elimination at once, the spectra interlace and the effective resistances between kept nodes are unchanged. The coarsening reproduces Table 1 of Loukas (2019) on the Minnesota road graph. The selection of Batson, Spielman and Srivastava meets the guarantee of their Theorem 1.1 on complete and random graphs. The fitted zonal networks reproduce Tables II and III of Fortenbacher et al. (2018) and Tables 2 and 3 of Cheng and Overbye (2005).
 
 The studies need the datasets `matpower`, `osm` and `naturalearth`. `studies/aggregation/european_grid` compares with the clustering of PyPSA-Eur at the commit named in its `PYPSA_EUR_COMMIT`; its coarsening comparison also needs the `coarsening` extra and graph-coarsening from its repository (`pip install git+https://github.com/loukasa/graph-coarsening@1d7aad02ef294a37e79e009d52f215b70d3ef1e8`, the commit in `requirements.lock`).
+
+## Statics
+
+Four posts on the steady state. The modules cover the continuation of the power flow along a loading direction to its fold (`continuation`); the reactive limits of the generators and a balance shared among them (`limits`); distribution factors, outage factors, contingency screening and transfer limits in the linear flow model (`security`); the linear and the full optimal power flow with their prices, local optima and the semidefinite and second-order cone relaxations (`opf`); and the equilibria of the lossless model with their energy and index (`equilibria`).
+
+The distribution and outage factors agree with pandapower's ports of MATPOWER's `makePTDF` and `makeLODF`, and the tables of Wood and Wollenberg (2014) are reproduced. The power flow with reactive limits agrees with PYPOWER and with MATPOWER 8.1 under Octave to 1e-10. The optimal power flow reproduces the local optima of the cases of Bukhsh et al. (2013), and both relaxations bound them from below. The numbers of equilibria agree with the counts of Baillieul and Byrnes (1982).
+
+`studies/statics/solution_set` computes all solutions of the power flow equations of the IEEE 14-bus system by homotopy continuation and needs Julia (1.10 or later); `Project.toml` pins the package versions:
+
+```
+cd studies/statics/solution_set/julia
+julia --project=. -e 'using Pkg; Pkg.instantiate()'
+```
+
+The studies need the datasets `matpower`, `bukhsh`, `psat`, `osm` and, for the reference tests under Octave, `matpower_code`.
 
 ## Setup
 
@@ -55,6 +70,10 @@ The studies:
 studies/foundations/setup/                Setup
 studies/aggregation/theory/               Aggregation, the theory
 studies/aggregation/european_grid/        The European grid: clusters, cuts and sparse reductions
+studies/statics/solution_set/         The structure of the solution set
+studies/statics/voltage_limit/        The voltage limit
+studies/statics/linear_flow/          Linear flow and contingencies
+studies/statics/optimal_power_flow/   Optimal power flow
 ```
 
 A study writes its outputs to `results/` and `figures/` next to its scripts. Only the figures that a post shows are in the repository; the rest is reproduced by running the scripts.

@@ -34,6 +34,14 @@ posts = ["06_statics_solutions", "07_statics_limit", "08_statics_linear_flow", "
 modules = ["continuation", "limits", "security", "opf", "equilibria"]
 studies = ["solution_set", "voltage_limit", "linear_flow", "optimal_power_flow"]
 data = ["psat", "matpower_code"]
+# entries of `posts` that have their address below but are not published yet, so that no mention of them is linked
+not_online = ["09_statics_opf"]
+
+[statics.urls]
+06_statics_solutions = "https://coding.wirbellinie.de/statics-i-power-flow-and-its-solutions/"
+07_statics_limit = "https://coding.wirbellinie.de/statics-ii-the-loading-limit/"
+08_statics_linear_flow = "https://coding.wirbellinie.de/statics-iii-linear-flow-and-contingencies/"
+09_statics_opf = "https://coding.wirbellinie.de/statics-iv-optimal-power-flow/"
 
 [dynamics]
 release = "dynamics"

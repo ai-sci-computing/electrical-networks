@@ -1,0 +1,16 @@
+name = "SolutionSet"
+version = "0.0.1"
+authors = ["fjk <f.j.knoeppel@gmail.com>"]
+
+[deps]
+CSV = "336ed68f-0bac-5ca0-87d4-7b16caf5d00b"
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
+HomotopyContinuation = "f213a82b-91d6-5c5d-acf7-10f1c761b327"
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+
+[compat]
+CSV = "=0.10.17"
+DataFrames = "=1.8.2"
+HomotopyContinuation = "=2.22.4"
+JSON = "=1.8.0"
+julia = "1.10"

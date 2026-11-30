@@ -319,3 +319,18 @@ def test_default_power_flow_matches_pypower_in_every_quantity(case):
     on = net.status > 0
     np.testing.assert_allclose(Sf[on], (res["branch"][:, PF] + 1j * res["branch"][:, QF])[on], atol=1e-6)
     np.testing.assert_allclose(St[on], (res["branch"][:, PT] + 1j * res["branch"][:, QT])[on], atol=1e-6)
+
+
+@pytest.mark.data("matpower")
+def test_the_flat_start_gives_every_bus_the_angle_of_the_reference():
+    """The equations depend on differences of angles only, so the angle held at the reference bus
+    must not change the iteration: from the default start the run with the reference at 2 rad takes
+    the steps of the run with the reference at zero and ends at its angles shifted by 2 rad. (Until
+    2026-12-01 the other buses started at zero, a jump of the reference angle across the branches
+    of the reference bus; case118's data hold its reference at 30 degrees.)"""
+    net = read_matpower_case(CASES / "case118.m")
+    zero = newton_raphson(net)
+    turned = newton_raphson(net, theta_ref=2.0)
+    assert zero.converged and turned.converged
+    assert turned.iterations == zero.iterations
+    assert np.allclose(turned.va - 2.0, zero.va, atol=1e-9) and np.allclose(turned.vm, zero.vm, atol=1e-9)
